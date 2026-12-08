@@ -6,11 +6,15 @@
 		./niri.nix
 		./swaylock.nix
 		./swayidle.nix
-		./power-menu.nix
 		./dunst.nix
 		./battery-notify.nix
-		./alacritty.nix
-		./thunar.nix
+		./kitty.nix
+		./tmux.nix
+		./zsh.nix
+		./starship.nix
+		./rofi.nix
+		./yazi.nix
+		./zed.nix
 		./vscodium.nix
 		./vscodium-extensions.nix
 		./nixvim.nix

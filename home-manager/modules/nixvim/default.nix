@@ -1,6 +1,40 @@
 { hmConfig, ... }:
 let
-  colors = hmConfig.theme.colors;
+  palettes = import ../../../themes/gruvbox.nix;
+  dark = palettes.dark.colors;
+  light = palettes.light.colors;
+  mode = hmConfig.theme.mode;
+
+  # Map our semantic tokens onto Catppuccin's palette fields so the colorscheme
+  # is exactly the Gruvbox palette in both dark and light mode.
+  mkOverride = c: {
+    base = c.base;
+    mantle = c.mantle;
+    crust = c.crust;
+    surface0 = c.surface;
+    surface1 = c.black;
+    surface2 = c.black;
+    overlay0 = c.overlay;
+    overlay1 = c.overlay;
+    overlay2 = c.overlay;
+    text = c.text;
+    subtext0 = c.text;
+    subtext1 = c.text;
+    red = c.red;
+    maroon = c.redBright;
+    peach = c.orange;
+    yellow = c.yellow;
+    green = c.green;
+    teal = c.cyan;
+    sky = c.cyanBright;
+    blue = c.blue;
+    sapphire = c.blueBright;
+    lavender = c.purpleBright;
+    mauve = c.purple;
+    pink = c.accent;
+    flamingo = c.redBright;
+    rosewater = c.accent;
+  };
 in
 {
   imports = [
@@ -31,35 +65,9 @@ in
   colorschemes.catppuccin = {
     enable = true;
     settings = {
-      flavour = "mocha";
-      color_overrides.mocha = {
-        base = colors.base;
-        mantle = colors.mantle;
-        crust = colors.crust;
-        surface0 = colors.surface;
-        surface1 = colors.black;
-        surface2 = colors.black;
-        overlay0 = colors.overlay;
-        overlay1 = colors.overlay;
-        overlay2 = colors.overlay;
-        text = colors.text;
-        subtext0 = colors.text;
-        subtext1 = colors.text;
-        red = colors.red;
-        maroon = colors.redBright;
-        peach = colors.orange;
-        yellow = colors.yellow;
-        green = colors.green;
-        teal = colors.cyan;
-        sky = colors.cyanBright;
-        blue = colors.blue;
-        sapphire = colors.blueBright;
-        lavender = colors.purpleBright;
-        mauve = colors.purple;
-        pink = colors.accent;
-        flamingo = colors.redBright;
-        rosewater = colors.accent;
-      };
+      flavour = if mode == "dark" then "mocha" else "latte";
+      color_overrides.mocha = mkOverride dark;
+      color_overrides.latte = mkOverride light;
     };
   };
 

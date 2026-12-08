@@ -1,21 +1,52 @@
 { pkgs, ... }:
 let
-  sddmTheme = pkgs.catppuccin-sddm.override {
-    flavor = "mocha";
-    accent = "pink";
-    font = "IBM Plex Mono";
-    fontSize = "10";
-    disableBackground = true;
+  persona5 = pkgs.stdenvNoCC.mkDerivation {
+    pname = "sddm-persona5-theme";
+    version = "unstable-2026-12-08";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "ricsrdocasro";
+      repo = "sddm-persona5-theme";
+      rev = "16f23333ccff1c28257454acc724a0d2d6d5af77";
+      hash = "sha256-n/szTnxblaCRqQ51tMceKAj05t0jIS7nWVMlgJ1kmK4=";
+    };
+
+    installPhase = ''
+      runHook preInstall
+
+      # The upstream theme targets Qt5. SDDM on NixOS 25.11 is Qt6, so port
+      # the QML imports: versioned QtQuick imports become versionless and
+      # QtGraphicalEffects comes from the Qt5Compat module.
+      find . -name '*.qml' -exec sed -i \
+        -e 's|import QtGraphicalEffects [0-9.]*|import Qt5Compat.GraphicalEffects|' \
+        -e 's|import QtQuick 2\.[0-9]*|import QtQuick|' \
+        -e 's|import QtQuick\.Layouts 1\.[0-9]*|import QtQuick.Layouts|' \
+        -e 's|import QtQuick\.Controls 2\.[0-9]*|import QtQuick.Controls|' \
+        -e 's|import QtQuick\.VirtualKeyboard 2\.[0-9]*|import QtQuick.VirtualKeyboard|' \
+        {} +
+
+      mkdir -p $out/share/sddm/themes/persona5
+      cp -r Main.qml Components Assets theme.conf metadata.desktop \
+        $out/share/sddm/themes/persona5/
+
+      runHook postInstall
+    '';
   };
 in
 {
-  environment.systemPackages = [ sddmTheme ];
+  environment.systemPackages = [ persona5 ];
 
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
-    theme = "catppuccin-mocha-pink";
-    extraPackages = [ pkgs.kdePackages.qtsvg ];
+    theme = "persona5";
+    extraPackages = with pkgs.kdePackages; [
+      qt5compat
+      qtdeclarative
+      qtsvg
+      qtvirtualkeyboard
+      qtwayland
+    ];
   };
 
   services.displayManager.defaultSession = "niri";

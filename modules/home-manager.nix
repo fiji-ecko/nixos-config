@@ -11,6 +11,7 @@
     };
 
     users.${user} = {
+      home.stateVersion = homeStateVersion;
       imports = [ ../home-manager/home.nix ];
     };
   };

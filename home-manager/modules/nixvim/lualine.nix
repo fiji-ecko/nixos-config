@@ -1,8 +1,9 @@
+{ hmConfig, ... }:
 {
   plugins.lualine = {
     enable = true;
     settings.options = {
-      theme = "catppuccin";
+      theme = if hmConfig.theme.mode == "dark" then "gruvbox_dark" else "gruvbox_light";
       globalstatus = true;
     };
   };

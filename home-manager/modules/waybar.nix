@@ -4,15 +4,14 @@ let
   colorDefs = {
     "bg" = colors.mantle;
     "bg-buttom" = colors.base;
-    "bg-active-buttom" = colors.text;
+    "bg-active-buttom" = colors.accent;
     "fg" = colors.text;
     "accent" = colors.accent;
-    "clr-lang" = colors.blue;
+    "clr-lang" = colors.yellow;
     "clr-memory" = colors.cyan;
     "clr-network" = colors.green;
     "clr-volume" = colors.yellow;
     "clr-battery" = colors.orange;
-    "clr-power" = colors.red;
     "clr-clock" = colors.purple;
     "clr-charging" = colors.greenBright;
     "crust" = colors.crust;

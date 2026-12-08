@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, lib, ... }:
+let
+  c = config.theme.colors;
+  hex = s: lib.removePrefix "#" s;
+in
 {
   programs.swaylock = {
     enable = true;
@@ -17,9 +21,10 @@
       "indicator-thickness" = 10;
       "indicator-idle-visible" = true;
 
-      "text-clear-color" = "cdd6f4";
-      "text-ver-color" = "ffffff";
-      "text-wrong-color" = "ffffff";
+      "text-color" = hex c.text;
+      "text-clear-color" = hex c.text;
+      "text-ver-color" = hex c.text;
+      "text-wrong-color" = hex c.base;
       "font-size" = 200;
       font = "IBM Plex Mono Bold";
 
@@ -27,26 +32,25 @@
       timestr = "%H:%M";
       datestr = "%d-%m-%Y";
 
-      "text-color" = "cdd6f4";
-      "key-hl-color" = "00c853";
-      "bs-hl-color" = "ff1744";
+      "key-hl-color" = hex c.green;
+      "bs-hl-color" = hex c.red;
 
-      "ring-color" = "0a84ff";
-      "ring-ver-color" = "00c853";
-      "ring-wrong-color" = "ff1744";
-      "ring-clear-color" = "ffc400";
+      "ring-color" = hex c.blue;
+      "ring-ver-color" = hex c.green;
+      "ring-wrong-color" = hex c.red;
+      "ring-clear-color" = hex c.yellow;
 
-      "inside-color" = "1e1e2eff";
-      "inside-ver-color" = "1e1e2eff";
-      "inside-wrong-color" = "1e1e2eff";
-      "inside-clear-color" = "1e1e2eff";
+      "inside-color" = hex c.base + "ff";
+      "inside-ver-color" = hex c.base + "ff";
+      "inside-wrong-color" = hex c.base + "ff";
+      "inside-clear-color" = hex c.base + "ff";
 
-      "line-color" = "1e1e2e00";
-      "separator-color" = "1e1e2e00";
+      "line-color" = hex c.base + "00";
+      "separator-color" = hex c.base + "00";
 
-      "layout-bg-color" = "1e1e2eff";
-      "layout-border-color" = "0a84ff";
-      "layout-text-color" = "cdd6f4";
+      "layout-bg-color" = hex c.base + "ff";
+      "layout-border-color" = hex c.blue;
+      "layout-text-color" = hex c.text;
     };
   };
 }

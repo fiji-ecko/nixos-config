@@ -61,7 +61,6 @@ window#waybar.hidden {
 #network,
 #wireplumber,
 #battery,
-#custom-power,
 #clock {
   border-radius: 0;
   margin: 0 3px;
@@ -76,7 +75,6 @@ window#waybar.hidden {
 #network         { box-shadow: inset 0 -3px @clr-network; padding-right: 17px; }
 #wireplumber     { box-shadow: inset 0 -3px @clr-volume; }
 #battery         { box-shadow: inset 0 -3px @clr-battery; }
-#custom-power    { box-shadow: inset 0 -3px @clr-power; margin-right: 6px; }
 #clock           { box-shadow: inset 0 -3px @clr-clock; }
 
 #tray {

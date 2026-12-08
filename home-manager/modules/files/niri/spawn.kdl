@@ -1,1 +1,4 @@
 spawn-at-startup "waybar"
+spawn-at-startup "dunst"
+spawn-at-startup "wl-paste --type text --watch cliphist store"
+spawn-at-startup "wl-paste --type image --watch cliphist store"

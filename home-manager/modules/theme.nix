@@ -19,6 +19,9 @@ in
   config = {
     stylix = {
       enable = true;
+      # We do not use Stylix's patched-package targets, and this avoids a
+      # nixpkgs overlay under home-manager's useGlobalPkgs.
+      overlays.enable = false;
       polarity = cfg.mode;
       base16Scheme = "${pkgs.base16-schemes}/share/themes/${theme.scheme}.yaml";
 
@@ -61,6 +64,7 @@ in
       targets = {
         # Surfaces with their own hand-written modules: disable Stylix so the
         # two never fight over the same config files.
+        gnome.enable = false;
         waybar.enable = false;
         dunst.enable = false;
         vscode.enable = false;
@@ -78,7 +82,6 @@ in
         foot.enable = false;
         zathura.enable = false;
         fish.enable = false;
-        chromium.enable = false;
         obsidian.enable = false;
         opencode.enable = false;
       };

@@ -10,6 +10,7 @@ let
     text = ''
       extensions=(
         hediet.vscode-drawio
+        jdinhlife.gruvbox
         jnoortheen.nix-ide
         metaphore.kanagawa-vscode-color-theme
         ms-python.debugpy

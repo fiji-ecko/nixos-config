@@ -1,4 +1,7 @@
 { config, pkgs, ... }:
+let
+  colorTheme = if config.theme.mode == "dark" then "Gruvbox Dark Medium" else "Gruvbox Light Medium";
+in
 {
   programs.vscode = {
     enable = true;
@@ -153,8 +156,8 @@
         "editor.mouseWheelZoom" = true;
 
         # Theme
-        "workbench.colorTheme" = "Kanagawa Wave";
-        "redhat.telemetry.enabled" = true;
+        "workbench.colorTheme" = colorTheme;
+        "redhat.telemetry.enabled" = false;
 
         # File nesting
         "explorer.fileNesting.patterns" = {
