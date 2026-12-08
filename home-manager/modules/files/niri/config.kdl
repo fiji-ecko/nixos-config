@@ -1,0 +1,15 @@
+include "input.kdl"
+include "output.kdl"
+include "layout.kdl"
+include "spawn.kdl"
+include "misc.kdl"
+include "animations.kdl"
+include "binds.kdl"
+
+layout {
+    border {
+        width 7
+        active-gradient from="#f00f" to="#0f05" angle=45 in="oklch longer hue"
+        inactive-gradient from="#505050" to="#808080" angle=45
+    }
+}

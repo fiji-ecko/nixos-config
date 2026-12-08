@@ -1,0 +1,37 @@
+--- a/render.c
++++ b/render.c
+@@ -307,6 +307,9 @@
+ 			text = text_l2;
+ 
+ 		if (text) {
++			if (!text_l1 && !text_l2) {
++				cairo_set_font_size(cairo, font_size * 0.32f);
++			}
+ 			cairo_text_extents_t extents;
+ 			cairo_font_extents_t fe;
+ 			double x, y;
+@@ -346,13 +349,13 @@
+ 
+ 			/* Bottom */
+ 
+-			cairo_set_font_size(cairo, arc_radius / 6.0f);
++			cairo_set_font_size(cairo, font_size * 0.4f);
+ 			cairo_text_extents(cairo, text_l2, &extents_l2);
+ 			cairo_font_extents(cairo, &fe_l2);
+ 			x_l2 = (buffer_width / 2) -
+ 				(extents_l2.width / 2 + extents_l2.x_bearing);
+-			y_l2 = (buffer_diameter / 2) +
+-				(fe_l2.height / 2 - fe_l2.descent) + arc_radius / 3.5f;
++			y_l2 = y_l1 + fe_l1.descent +
++				(fe_l2.height - fe_l2.descent) + 4.0 * surface->scale;
+ 
+ 			cairo_move_to(cairo, x_l2, y_l2);
+ 			cairo_show_text(cairo, text_l2);
+@@ -427,6 +430,7 @@
+ 			cairo_font_extents_t fe;
+ 			double x, y;
+ 			double box_padding = 4.0 * surface->scale;
++			cairo_set_font_size(cairo, font_size * 0.32f);
+ 			cairo_text_extents(cairo, layout_text, &extents);
+ 			cairo_font_extents(cairo, &fe);
+ 			// upper left coordinates for box

@@ -1,0 +1,19 @@
+{
+	imports = [
+		./theme.nix
+		./fonts.nix
+		./waybar.nix
+		./niri.nix
+		./swaylock.nix
+		./swayidle.nix
+		./power-menu.nix
+		./dunst.nix
+		./battery-notify.nix
+		./alacritty.nix
+		./thunar.nix
+		./vscodium.nix
+		./vscodium-extensions.nix
+		./nixvim.nix
+		./helium.nix
+	];
+}

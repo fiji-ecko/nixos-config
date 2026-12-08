@@ -1,0 +1,22 @@
+{
+  imports = [
+    ./artcraft.nix
+    ./audio.nix
+    ./bluetooth.nix
+    ./boot.nix
+    ./home-manager.nix
+    ./niri.nix
+    ./kernel.nix
+    ./network.nix
+    ./nix.nix
+    ./timezone.nix
+    ./theme.nix
+    ./user.nix
+    ./zram.nix
+    ./sddm.nix
+    ./vpn.nix
+    ./steam.nix
+    ./postgresql.nix
+    ./syncthing.nix
+  ];
+}

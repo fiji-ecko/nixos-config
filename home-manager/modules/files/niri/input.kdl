@@ -1,0 +1,20 @@
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:caps_toggle"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwt
+        dwtp
+        accel-speed 0.1
+    }
+
+    mouse {}
+    
+    trackpoint {}
+}
