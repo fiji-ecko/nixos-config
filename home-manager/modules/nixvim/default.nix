@@ -1,40 +1,6 @@
 { hmConfig, ... }:
 let
-  palettes = import ../../../themes/gruvbox.nix;
-  dark = palettes.dark.colors;
-  light = palettes.light.colors;
   mode = hmConfig.theme.mode;
-
-  # Map our semantic tokens onto Catppuccin's palette fields so the colorscheme
-  # is exactly the Gruvbox palette in both dark and light mode.
-  mkOverride = c: {
-    base = c.base;
-    mantle = c.mantle;
-    crust = c.crust;
-    surface0 = c.surface;
-    surface1 = c.black;
-    surface2 = c.black;
-    overlay0 = c.overlay;
-    overlay1 = c.overlay;
-    overlay2 = c.overlay;
-    text = c.text;
-    subtext0 = c.text;
-    subtext1 = c.text;
-    red = c.red;
-    maroon = c.redBright;
-    peach = c.orange;
-    yellow = c.yellow;
-    green = c.green;
-    teal = c.cyan;
-    sky = c.cyanBright;
-    blue = c.blue;
-    sapphire = c.blueBright;
-    lavender = c.purpleBright;
-    mauve = c.purple;
-    pink = c.accent;
-    flamingo = c.redBright;
-    rosewater = c.accent;
-  };
 in
 {
   imports = [
@@ -62,14 +28,16 @@ in
   dependencies.gcc.package = null;
   plugins.web-devicons.enable = true;
 
-  colorschemes.catppuccin = {
+  colorschemes.gruvbox = {
     enable = true;
     settings = {
-      flavour = if mode == "dark" then "mocha" else "latte";
-      color_overrides.mocha = mkOverride dark;
-      color_overrides.latte = mkOverride light;
+      contrast = "medium";
+      transparent_mode = false;
+      terminal_colors = true;
     };
   };
+
+  opts.background = mode;
 
   diagnostic.settings = { virtual_lines.current_line = true; };
 
