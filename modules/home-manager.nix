@@ -11,7 +11,7 @@
     };
 
     users.${user} = {
-      imports = [ ../../home-manager/home.nix ];
+      imports = [ ../home-manager/home.nix ];
     };
   };
 }

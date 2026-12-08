@@ -59,13 +59,28 @@ in
       };
 
       targets = {
-        # These surfaces have their own hand-written modules.
+        # Surfaces with their own hand-written modules: disable Stylix so the
+        # two never fight over the same config files.
         waybar.enable = false;
         dunst.enable = false;
+        vscode.enable = false;
         neovim.enable = false;
         nixvim.enable = false;
+        rofi.enable = false;
+        kitty.enable = false;
+        tmux.enable = false;
+        yazi.enable = false;
+        zed.enable = false;
+        starship.enable = false;
+        swaylock.enable = false;
         fuzzel.enable = false;
         alacritty.enable = false;
+        foot.enable = false;
+        zathura.enable = false;
+        fish.enable = false;
+        chromium.enable = false;
+        obsidian.enable = false;
+        opencode.enable = false;
       };
     };
 
