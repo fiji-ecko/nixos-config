@@ -2,53 +2,40 @@
     "layer": "top",
     "position": "top",
     "spacing": 0,
-    "height": 34,
+    "height": 30,
     "modules-left": [
         "niri/workspaces"
     ],
     "modules-center": [
-        "clock"
+        "niri/window"
     ],
     "modules-right": [
-        "tray",
         "custom/language",
-        "memory",
-        "network",
+        "custom/weather",
         "wireplumber",
-        "battery"
+        "battery",
+        "clock",
+        "tray"
     ],
     "niri/workspaces": {
-        "on-click": "activate",
+        "all-outputs": false,
         "format": "{icon}",
         "format-icons": {
             "default": "",
-            "1": "1",
-            "2": "2",
-            "3": "3",
-            "4": "4",
-            "5": "5",
-            "6": "6",
-            "7": "7",
-            "8": "8",
-            "9": "9",
-            "active": "󱓻",
-            "urgent": "󱓻"
-        },
-        "persistent-workspaces": {
-            "1": [],
-            "2": [],
-            "3": [],
-            "4": [],
-            "5": []
+            "1": "\uF268",
+            "2": "\uF120",
+            "3": "\uF249",
+            "4": "\uF654",
+            "5": "\uF2C6",
+            "6": "\uF19D",
+            "7": "\uF11B",
+            "8": "\uF025",
+            "9": "",
+            "magic": "\uE2CA"
         }
     },
-    "memory": {
-        "interval": 5,
-        "format": "󰍛 {}%",
-        "max-length": 10
-    },
-    "tray": {
-        "spacing": 10
+    "niri/window": {
+        "format": "{}"
     },
     "custom/language": {
         "exec": "~/.config/waybar/scripts/keyboard-layout.sh",
@@ -56,71 +43,47 @@
         "format": "{}",
         "tooltip": false
     },
-    "clock": {
-        "tooltip-format": "{calendar}",
-        "format-alt": "  {:%a, %d %b %Y}",
-        "format": "  {:%I:%M %p}"
-    },
-    "network": {
-        "format-wifi" : "{icon}",
-        "format-icons": ["󰤯","󰤟","󰤢","󰤥","󰤨"],
-        "format-ethernet": "󰀂",
-        "format-alt" : "󱛇",
-        "format-disconnected" : "󰖪",
-        "tooltip-format-wifi": "{icon} {essid}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-        "tooltip-format-ethernet": "󰀂  {ifname}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-        "tooltip-format-disconnected": "Disconnected",
-        "on-click": "kitty -e nmtui",
-        "interval": 5,
-        "nospacing": 1
+    "custom/weather": {
+        "format": " {} ",
+        "exec": "curl -s 'wttr.in/Tashkent?format=%c%t'",
+        "interval": 300,
+        "class": "weather"
     },
     "wireplumber": {
-        "format": "{icon}",
-        "format-bluetooth": "󰂰",
-        "nospacing": 1,
-        "tooltip-format": "Volume : {volume}%",
-        "format-muted": "󰝟",
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}% \uF294",
+        "format-muted": "\uF026",
         "format-icons": {
-            "headphone": "",
-            "default": ["󰖀","󰕾",""]
+            "headphone": "\uF025",
+            "headphones": "\uF025",
+            "handsfree": "\uF590",
+            "headset": "\uF590",
+            "phone": "\uF095",
+            "portable": "\uF095",
+            "car": "\uF1B9",
+            "default": ["\uF027", "\uF028"]
         },
         "on-click": "pavucontrol",
         "scroll-step": 1
     },
     "battery": {
-        "format": "{capacity}% {icon}",
-        "format-icons": {
-            "charging": [
-                "󰢜",
-                "󰂆",
-                "󰂇",
-                "󰂈",
-                "󰢝",
-                "󰂉",
-                "󰢞",
-                "󰂊",
-                "󰂋",
-                "󰂅"
-            ],
-            "default": [
-                "󰁺",
-                "󰁻",
-                "󰁼",
-                "󰁽",
-                "󰁾",
-                "󰁿",
-                "󰂀",
-                "󰂁",
-                "󰂂",
-                "󰁹"
-            ]
-        },
-        "format-full": "Charged ",
-        "interval": 5,
         "states": {
-            "warning": 20,
-            "critical": 10
+            "warning": 30,
+            "critical": 1
         },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uF1E6 {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["\uF244", "\uF243", "\uF242", "\uF241", "\uF240"],
+        "interval": 5,
         "tooltip": false
+    },
+    "clock": {
+        "format": "{:%d.%m.%Y - %H:%M}",
+        "format-alt": "{:%A, %B %d at %R}"
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 1
     }
 }

@@ -1,101 +1,89 @@
 @import "colors.css";
 
-
 * {
   border: none;
   border-radius: 0;
   min-height: 0;
   font-family: "IBM Plex Mono", "Symbols Nerd Font";
+  font-weight: bold;
   font-size: 16px;
+  color: @fg;
 }
 
 window#waybar {
-  background-color: @bg;
-  transition-property: background-color;
-  transition-duration: 0.5s;
+  background: @bg;
 }
 
-window#waybar.hidden {
-  opacity: 0.5;
-}
-
-#workspaces {
-  background-color: transparent;
-}
-
-#workspaces button {
-  all: initial;
-  /* Remove GTK theme values (waybar #1351) */
-  min-width: 0;
-  /* Fix weird spacing in materia (waybar #450) */
-  box-shadow: inset 0 -3px transparent;
-  /* Use box-shadow instead of border so the text isn't offset */
-  padding: 6px 18px;
-  margin: 6px 3px;
-  border-radius: 4px;
-  background-color: @bg-buttom;
+/* Workspace buttons */
+#workspaces button label {
   color: @fg;
+  padding: 0 10px;
+}
+
+#workspaces button.active label {
+  color: @bg;
 }
 
 #workspaces button.active {
-  color: @bg-buttom;
-  background-color: @bg-active-buttom;
-  /* change of colors */
+  background: @accent;
 }
 
-/* Hover - active mouse */
-#workspaces button:hover { 
-  box-shadow: inherit;
-  text-shadow: inherit;
-  color: @bg-buttom;
-  background-color: @bg-active-buttom;
-}
-
-/* notification */
-#workspaces button.urgent {
-  background-color: @accent;
-}
-
-#custom-language,
-#memory,
-#network,
-#wireplumber,
+/* Right-side modules */
+#clock,
 #battery,
-#clock {
-  border-radius: 0;
-  margin: 0 3px;
-  padding: 0 12px;
-  background-color: transparent;
-  color: @fg;
+#wireplumber,
+#tray,
+#custom-language,
+#custom-weather {
+  padding: 0 10px;
+  margin: 0 10px;
+  /* Equal content height + 5px border = 30px bar, so all underlines align. */
+  min-height: 25px;
 }
 
-/* цветная черта лежит на нижнем крае waybar */
-#custom-language { box-shadow: inset 0 -3px @clr-lang; }
-#memory          { box-shadow: inset 0 -3px @clr-memory; }
-#network         { box-shadow: inset 0 -3px @clr-network; padding-right: 17px; }
-#wireplumber     { box-shadow: inset 0 -3px @clr-volume; }
-#battery         { box-shadow: inset 0 -3px @clr-battery; }
-#clock           { box-shadow: inset 0 -3px @clr-clock; }
+#custom-language {
+  margin: 0;
+  color: @clr-lang;
+  border-bottom: 5px solid @clr-lang;
+}
+
+#custom-weather {
+  margin: 0;
+  color: @clr-weather;
+  border-bottom: 5px solid @clr-weather;
+}
+
+#wireplumber {
+  margin: 0;
+  color: @clr-audio;
+  border-bottom: 5px solid @clr-audio;
+}
+
+#wireplumber.muted {
+  padding: 0 20px;
+  color: @clr-audio-muted;
+  border-bottom: 5px solid @clr-audio-muted;
+}
+
+#battery {
+  margin: 0;
+  color: @clr-battery;
+  border-bottom: 5px solid @clr-battery;
+}
+
+#clock {
+  margin: 0;
+  color: @clr-clock;
+  border-bottom: 5px solid @clr-clock;
+}
 
 #tray {
-  margin: 0 6px;
-  padding: 0 6px;
-  background-color: transparent;
+  margin: 0;
+  color: @clr-tray;
+  border-bottom: 5px solid @clr-tray;
 }
 
-#battery.warning,
-#battery.critical,
-#battery.urgent {
-  box-shadow: inset 0 -3px @accent;
-  color: @accent;
-}
-
-#battery.charging {
-  box-shadow: inset 0 -3px @clr-charging;
-  color: @clr-charging;
-}
-
-
+/* Tooltip */
 tooltip {
   border-radius: 8px;
   padding: 15px;
@@ -105,4 +93,5 @@ tooltip {
 tooltip label {
   padding: 5px;
   background-color: @crust;
+  color: @fg;
 }

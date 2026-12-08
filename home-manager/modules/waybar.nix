@@ -1,20 +1,18 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   colors = config.theme.colors;
   colorDefs = {
     "bg" = colors.mantle;
-    "bg-buttom" = colors.base;
-    "bg-active-buttom" = colors.accent;
     "fg" = colors.text;
     "accent" = colors.accent;
-    "clr-lang" = colors.yellow;
-    "clr-memory" = colors.cyan;
-    "clr-network" = colors.green;
-    "clr-volume" = colors.yellow;
-    "clr-battery" = colors.orange;
-    "clr-clock" = colors.purple;
-    "clr-charging" = colors.greenBright;
     "crust" = colors.crust;
+    "clr-lang" = colors.yellow;
+    "clr-weather" = colors.green;
+    "clr-audio" = colors.cyan;
+    "clr-audio-muted" = colors.red;
+    "clr-battery" = colors.blue;
+    "clr-clock" = colors.purple;
+    "clr-tray" = colors.orange;
   };
   colorsCss = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: value: "@define-color ${name} ${value};") colorDefs
@@ -42,4 +40,13 @@ in
       force = true;
     };
   };
+
+  # Waybar is started by niri, not by a systemd unit, and Home Manager swaps
+  # its config/style symlinks without notifying the running process. Reload
+  # the bar after activation so a theme rebuild is visible immediately.
+  home.activation.reloadWaybar = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if ${pkgs.procps}/bin/pgrep -f '^waybar( |$)' >/dev/null 2>&1; then
+      ${pkgs.procps}/bin/pkill -SIGUSR2 -f '^waybar( |$)' || true
+    fi
+  '';
 }
