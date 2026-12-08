@@ -25,6 +25,12 @@ let
         -e 's|import QtQuick\.VirtualKeyboard 2\.[0-9]*|import QtQuick.VirtualKeyboard|' \
         {} +
 
+      # Match the laptop panel so the theme fills the screen.
+      sed -i \
+        -e 's|^ScreenWidth=.*|ScreenWidth=1920|' \
+        -e 's|^ScreenHeight=.*|ScreenHeight=1080|' \
+        theme.conf
+
       mkdir -p $out/share/sddm/themes/persona5
       cp -r Main.qml Components Assets theme.conf metadata.desktop \
         $out/share/sddm/themes/persona5/

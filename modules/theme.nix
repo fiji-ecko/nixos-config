@@ -7,5 +7,9 @@
   programs.dconf.enable = true;
 
   # System-level fonts, also used by the SDDM greeter.
-  fonts.packages = [ pkgs.ibm-plex ];
+  fonts.packages = with pkgs; [
+    ibm-plex
+    noto-fonts
+    noto-fonts-color-emoji
+  ];
 }
