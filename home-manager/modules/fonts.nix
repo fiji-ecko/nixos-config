@@ -1,48 +1,62 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
-  mainFont = "IBM Plex Mono";
+  mono = "IBM Plex Mono";
+  sans = "IBM Plex Sans";
+  serif = "IBM Plex Serif";
   symbols = "Symbols Nerd Font";
 
-  families = [
+  sansAliases = [
     "sans-serif"
-    "serif"
-    "monospace"
     "DejaVu Sans"
-    "DejaVu Serif"
-    "DejaVu Sans Mono"
     "Noto Sans"
-    "Noto Serif"
     "Open Sans"
     "Cantarell"
     "Ubuntu"
     "Liberation Sans"
-    "Liberation Serif"
-    "Liberation Mono"
     "Arial"
     "Helvetica"
-    "Times New Roman"
     "Segoe UI"
     "Roboto"
     "Inter"
     "SF Pro"
     "SF Pro Text"
     "System UI"
-    "JetBrainsMono Nerd Font"
-    "JetBrains Mono"
   ];
 
-  aliases = builtins.concatStringsSep "\n" (map (family: ''
+  serifAliases = [
+    "serif"
+    "DejaVu Serif"
+    "Noto Serif"
+    "Liberation Serif"
+    "Times New Roman"
+  ];
+
+  monoAliases = [
+    "monospace"
+    "DejaVu Sans Mono"
+    "Liberation Mono"
+    "JetBrains Mono"
+    "JetBrainsMono Nerd Font"
+  ];
+
+  entry = family: target: ''
     <match target="pattern">
       <test name="family" qual="any">
         <string>${family}</string>
       </test>
       <edit name="family" mode="assign" binding="strong">
-        <string>${mainFont}</string>
+        <string>${target}</string>
         <string>${symbols}</string>
       </edit>
     </match>
-  '') families);
+  '';
+
+  aliases = lib.concatStringsSep "\n" (
+    (map (f: entry f sans) sansAliases)
+    ++ (map (f: entry f serif) serifAliases)
+    ++ (map (f: entry f mono) monoAliases)
+  );
 in
 {
   home.packages = with pkgs; [
@@ -55,26 +69,18 @@ in
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      sansSerif = [ mainFont symbols ];
-      serif = [ mainFont ];
-      monospace = [ mainFont symbols ];
+      sansSerif = [ sans symbols ];
+      serif = [ serif ];
+      monospace = [ mono symbols ];
       emoji = [ "Noto Color Emoji" ];
     };
   };
 
-  home.file.".config/fontconfig/conf.d/99-ibm-plex-mono.conf".text = ''
+  home.file.".config/fontconfig/conf.d/99-ibm-plex.conf".text = ''
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
     <fontconfig>
     ${aliases}
     </fontconfig>
   '';
-
-  gtk = {
-    enable = true;
-    font = {
-      name = mainFont;
-      size = 11;
-    };
-  };
 }

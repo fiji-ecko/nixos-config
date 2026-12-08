@@ -1,8 +1,9 @@
 { pkgs, user, ... }: {
   programs.fish.enable = true;
+  programs.zsh.enable = true;
 
   users = {
-    defaultUserShell = pkgs.fish;
+    defaultUserShell = pkgs.zsh;
     users.${user} = {
       isNormalUser = true;
       extraGroups = [ "wheel" "networkmanager" ];

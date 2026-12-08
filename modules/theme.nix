@@ -3,16 +3,9 @@
   ...
 }:
 {
-  # Make dark mode the default for the whole session, including apps that
-  # don't read the GTK/Qt config files directly (Electron, portals, etc.).
+  # Required by Stylix's GTK target (Home Manager writes dconf settings).
   programs.dconf.enable = true;
 
-  environment.sessionVariables = {
-    GTK_THEME = "catppuccin-mocha-pink-standard";
-    QT_QPA_PLATFORMTHEME = "gtk3";
-    QT_STYLE_OVERRIDE = "kvantum";
-  };
-
-  # Fonts used by the SDDM greeter, which runs outside the user session.
+  # System-level fonts, also used by the SDDM greeter.
   fonts.packages = [ pkgs.ibm-plex ];
 }
