@@ -83,6 +83,35 @@ window#waybar {
   border-bottom: 5px solid @clr-tray;
 }
 
+/* Tray and application context menus */
+menu {
+  background-color: @bg;
+  color: @fg;
+  border: 1px solid @surface;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+menu menuitem {
+  color: @fg;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+menu menuitem:hover {
+  background-color: @accent;
+  color: @bg;
+}
+
+menu menuitem:disabled {
+  color: @overlay;
+}
+
+menu separator {
+  background-color: @surface;
+  margin: 4px 0;
+}
+
 /* Tooltip */
 tooltip {
   border-radius: 8px;

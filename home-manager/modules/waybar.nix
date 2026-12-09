@@ -6,6 +6,8 @@ let
     "fg" = colors.text;
     "accent" = colors.accent;
     "crust" = colors.crust;
+    "surface" = colors.surface;
+    "overlay" = colors.overlay;
     "clr-lang" = colors.yellow;
     "clr-weather" = colors.green;
     "clr-audio" = colors.cyan;

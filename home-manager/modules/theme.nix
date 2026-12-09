@@ -89,7 +89,21 @@ in
 
     gtk.colorScheme = cfg.mode;
 
+    # Pin the GTK theme explicitly. Without this, a stale GTK_THEME from an
+    # old session (e.g. the removed Catppuccin theme) makes tray/app menus
+    # fall back to light Adwaita while Waybar still draws light text.
+    gtk.theme.name = lib.mkForce (
+      if cfg.mode == "dark" then "adw-gtk3-dark" else "adw-gtk3"
+    );
+
     dconf.settings."org/gnome/desktop/interface".accent-color = "orange";
+
+    home.sessionVariables.GTK_THEME = lib.mkForce (
+      if cfg.mode == "dark" then "adw-gtk3-dark" else "adw-gtk3"
+    );
+    systemd.user.sessionVariables.GTK_THEME = lib.mkForce (
+      if cfg.mode == "dark" then "adw-gtk3-dark" else "adw-gtk3"
+    );
 
     # Stylix defaults QT_QPA_PLATFORMTHEME to qt5ct, but Telegram and the
     # other Qt6 applications need qt6ct (the qt6ct.conf with IBM Plex is
