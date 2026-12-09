@@ -9,7 +9,7 @@ include "binds.kdl"
 layout {
     border {
         width 7
-        active-gradient from="@active-from@" to="@active-to@" angle=45 in="oklch longer hue"
-        inactive-gradient from="@inactive-from@" to="@inactive-to@" angle=45
+        active-color "#FFC500"
+        inactive-color "#8C541D"
     }
 }
