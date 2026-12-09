@@ -16,6 +16,7 @@ let
     "clr-clock" = colors.purple;
     "clr-tray" = colors.orange;
   };
+  todayFormat = "<span foreground='${colors.accent}'><b><u>{}</u></b></span>";
   colorsCss = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: value: "@define-color ${name} ${value};") colorDefs
   ) + "\n";
@@ -25,7 +26,10 @@ in
 
   xdg.configFile = {
     "waybar/config.jsonc" = {
-      source = ./files/waybar/config.jsonc;
+      text = builtins.replaceStrings
+        [ "@today@" ]
+        [ todayFormat ]
+        (builtins.readFile ./files/waybar/config.jsonc);
       force = true;
     };
     "waybar/style.css" = {
