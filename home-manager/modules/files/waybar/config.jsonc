@@ -85,7 +85,6 @@
         "locale": "en_GB.UTF-8",
         "calendar": {
             "mode": "month",
-            "weeks-pos": "left",
             "format": {
                 "today": "@today@"
             }

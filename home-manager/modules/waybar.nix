@@ -16,7 +16,7 @@ let
     "clr-clock" = colors.purple;
     "clr-tray" = colors.orange;
   };
-  todayFormat = "<span foreground='${colors.accent}'><b><u>{}</u></b></span>";
+  todayFormat = "<span foreground='${colors.accent}'>{}</span>";
   colorsCss = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: value: "@define-color ${name} ${value};") colorDefs
   ) + "\n";
