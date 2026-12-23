@@ -1,5 +1,5 @@
 [global]
-    font = IBM Plex Mono 8
+    font = @mono@ 8
 
     # allow a small subset of html markup:
     # <b>bold</b>

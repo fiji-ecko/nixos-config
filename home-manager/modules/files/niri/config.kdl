@@ -9,7 +9,11 @@ include "binds.kdl"
 layout {
     border {
         width 7
-        active-color "#FFC500"
-        inactive-color "#8C541D"
+        active-color "@accent@"
+        inactive-color "@surface@"
     }
+}
+
+overview {
+    backdrop-color "@backdrop@"
 }

@@ -1,4 +1,6 @@
 spawn-at-startup "waybar"
 spawn-at-startup "dunst"
+spawn-at-startup "awww-daemon"
+spawn-sh-at-startup "for i in $(seq 1 50); do awww img $HOME/.local/share/wallpapers/wallpaper.png && break; sleep 0.1; done"
 spawn-at-startup "wl-paste --type text --watch cliphist store"
 spawn-at-startup "wl-paste --type image --watch cliphist store"

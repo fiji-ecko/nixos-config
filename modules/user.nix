@@ -1,14 +1,13 @@
-{ pkgs, user, ... }: {
+{ pkgs, settings, ... }:
+
+{
   programs.fish.enable = true;
-  programs.zsh.enable = true;
 
   users = {
-    defaultUserShell = pkgs.zsh;
-    users.${user} = {
+    defaultUserShell = pkgs.fish;
+    users.${settings.user} = {
       isNormalUser = true;
       extraGroups = [ "wheel" "networkmanager" ];
     };
   };
-
-  services.getty.autologinUser = user;
 }

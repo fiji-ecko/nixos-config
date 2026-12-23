@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
 
+    # Only used for `awww`, which is not packaged in nixos-25.11 yet.
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,49 +38,35 @@
     let
       system = "x86_64-linux";
       homeStateVersion = "25.11";
-      user = "fiji-ecko";
+      pkgs = nixpkgs.legacyPackages.${system};
 
-      mkTheme = mode: import ./themes { inherit mode; };
+      baseSettings = import ./settings.nix { inherit pkgs; };
 
-      mkHost = { hostname, themeMode }:
+      mkSettings = mode: baseSettings // {
+        theme = baseSettings.theme // { inherit mode; };
+      };
+
+      mkHost = { themeMode }:
+        let settings = mkSettings themeMode; in
         nixpkgs.lib.nixosSystem {
           inherit system;
 
           specialArgs = {
-            inherit inputs user hostname homeStateVersion;
-            themeMode = themeMode;
-            theme = mkTheme themeMode;
+            inherit inputs homeStateVersion settings;
           };
 
           modules = [
             happ-nixos.nixosModules.default
-            ./hosts/${hostname}
+            ./hosts/${settings.hostname}
           ];
         };
     in
     {
-      nixosConfigurations = {
-        nixos = mkHost { hostname = "nixos"; themeMode = "dark"; };
-        nixos-light = mkHost { hostname = "nixos"; themeMode = "light"; };
-      };
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
 
-      # Standalone Home Manager, kept only as a fallback during the migration.
-      homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.${system};
-        extraSpecialArgs = {
-          inherit inputs user homeStateVersion;
-          themeMode = "dark";
-          theme = mkTheme "dark";
-        };
-        modules = [
-          ./home-manager/home.nix
-          {
-            nixpkgs.config.allowUnfree = true;
-            home.username = user;
-            home.homeDirectory = "/home/${user}";
-            home.stateVersion = homeStateVersion;
-          }
-        ];
+      nixosConfigurations = {
+        nixos = mkHost { themeMode = "dark"; };
+        nixos-light = mkHost { themeMode = "light"; };
       };
     };
 }

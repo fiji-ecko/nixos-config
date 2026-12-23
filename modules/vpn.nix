@@ -1,3 +1,5 @@
+{ ... }:
+
 {
-    services.happ.enable = true;
+  services.happ.enable = true;
 }

@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1793442980,
-        "narHash": "sha256-a0NTvMEJHAX4u1EVe778aR2diTvlDUJBYSO3jJwLxvY=",
+        "lastModified": 1797283657,
+        "narHash": "sha256-fFuYPvL8DjzP46+yimlo+B+plKcqXmHkJii1l0NAF5A=",
         "owner": "ipeglin",
         "repo": "artcraft-nix",
-        "rev": "c0d4b9b38cca39b8677540103308795989df5949",
+        "rev": "8d442507ff649e61d1f15f843e61825ea69deb04",
         "type": "github"
       },
       "original": {
@@ -202,11 +202,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1785721680,
-        "narHash": "sha256-PGeG0tgVUDyEabfuKfOaJzhVQc2IJEAm5hZH2HRP81I=",
+        "lastModified": 1795843762,
+        "narHash": "sha256-k3kaVnTlGRZX2ez//vfBrN8ewXXe2Ip+kyJSW/yMQiw=",
         "ref": "refs/heads/main",
-        "rev": "21841e1030b46232b89a4fe84100fe2c75ae2298",
-        "revCount": 2,
+        "rev": "9039a523e38b93a6f306d37fe2794140580e0ba6",
+        "revCount": 8,
         "type": "git",
         "url": "https://codeberg.org/VOXEL0798/happ.flake.git"
       },
@@ -286,11 +286,27 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1792773339,
-        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-unstable": {
+      "locked": {
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -334,11 +350,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1790510107,
-        "narHash": "sha256-EVMNYv7hYDDD9TGVT/hIyTYgpiXA8y3m5xIEIxuGNU0=",
+        "lastModified": 1794840529,
+        "narHash": "sha256-ySrWnmZB5UsZTYGHHnBjllT05O5iFjElCRS+mabtfP0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3181085bfd08663b6b9e60bc7a8395c2aaa741bd",
+        "rev": "e21fec321d73511849707a7585e4ea155ee4bf40",
         "type": "github"
       },
       "original": {
@@ -425,11 +441,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1793105802,
-        "narHash": "sha256-Fk4PcqhIrdRu165BcCe2bf6EIci91RNbp5J/i30iPpw=",
+        "lastModified": 1797423225,
+        "narHash": "sha256-z8qct3vIQo3ZjqKQZycAX3CiIATCBOWaciG30GaYuVk=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "5f8487f4d8c8369f8dfe48be9ac68b8e0f646863",
+        "rev": "bf60a25c6f87632ead00ead8838f5ffce7b09ab5",
         "type": "github"
       },
       "original": {
@@ -445,6 +461,7 @@
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "opencode": "opencode",
         "stylix": "stylix"

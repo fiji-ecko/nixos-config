@@ -1,31 +1,63 @@
 @import "colors.css";
 
 * {
-  border: none;
-  border-radius: 0;
-  min-height: 0;
-  font-family: "IBM Plex Mono", "Symbols Nerd Font";
-  font-weight: bold;
-  font-size: 16px;
-  color: @fg;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "@mono@", "@symbols@";
+    font-size: 16px;
+    font-weight: 500;
+    color: @fg;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline: 0 solid transparent;
+    box-shadow: none;
 }
 
 window#waybar {
-  background: @bg;
+    background-color: @bg;
 }
 
 /* Workspace buttons */
+#workspaces {
+    background: transparent;
+}
+
+#workspaces button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: 0 solid transparent;
+    margin: 0;
+    padding: 0 5px;
+    min-width: 0;
+    min-height: 0;
+    transition: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    -gtk-icon-effect: none;
+    color: @fg;
+}
+
 #workspaces button label {
-  color: @fg;
-  padding: 0 10px;
+    color: @fg;
+    padding: 0 12px;
 }
 
-#workspaces button.active label {
-  color: @bg;
+#workspaces button:hover {
+    background-color: @hover;
+    color: @fg;
 }
 
-#workspaces button.active {
-  background: @accent;
+#workspaces button.active,
+#workspaces button.active:hover {
+    background-color: @accent;
+}
+
+#workspaces button.active label,
+#workspaces button.active:hover label {
+    color: @bg;
 }
 
 /* Right-side modules */
@@ -35,92 +67,128 @@ window#waybar {
 #tray,
 #custom-language,
 #custom-weather {
-  padding: 0 10px;
-  margin: 0 10px;
-  /* Equal content height + 5px border = 30px bar, so all underlines align. */
-  min-height: 25px;
+    padding: 0 10px;
+    margin: 0 10px;
+    /* Equal content height + 5px border = 30px bar, so all underlines align. */
+    min-height: 25px;
 }
 
 #custom-language {
-  margin: 0;
-  color: @clr-lang;
-  border-bottom: 5px solid @clr-lang;
+    margin: 0;
+    color: @clr-lang;
+    border-bottom: 5px solid @clr-lang;
 }
 
 #custom-weather {
-  margin: 0;
-  color: @clr-weather;
-  border-bottom: 5px solid @clr-weather;
+    margin: 0;
+    color: @clr-weather;
+    border-bottom: 5px solid @clr-weather;
 }
 
 #wireplumber {
-  margin: 0;
-  color: @clr-audio;
-  border-bottom: 5px solid @clr-audio;
+    margin: 0;
+    color: @clr-audio;
+    border-bottom: 5px solid @clr-audio;
 }
 
 #wireplumber.muted {
-  padding: 0 20px;
-  color: @clr-audio-muted;
-  border-bottom: 5px solid @clr-audio-muted;
+    padding: 0 20px;
+    color: @clr-audio-muted;
+    border-bottom: 5px solid @clr-audio-muted;
 }
 
 #battery {
-  margin: 0;
-  color: @clr-battery;
-  border-bottom: 5px solid @clr-battery;
+    margin: 0;
+    color: @clr-battery;
+    border-bottom: 5px solid @clr-battery;
 }
 
 #clock {
-  margin: 0;
-  color: @clr-clock;
-  border-bottom: 5px solid @clr-clock;
+    margin: 0;
+    color: @clr-clock;
+    border-bottom: 5px solid @clr-clock;
 }
 
 #tray {
-  margin: 0;
-  color: @clr-tray;
-  border-bottom: 5px solid @clr-tray;
+    margin: 0;
+    color: @clr-tray;
+    border-bottom: 5px solid @clr-tray;
 }
 
 /* Tray and application context menus */
 menu {
-  background-color: @bg;
-  color: @fg;
-  border: 1px solid @surface;
-  border-radius: 4px;
-  padding: 4px;
+    background-color: @bg;
+    color: @fg;
+    border: none;
+    border-radius: 0;
+    padding: 4px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+menu decoration {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 menu menuitem {
-  color: @fg;
-  padding: 4px 8px;
-  border-radius: 2px;
+    color: @fg;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 menu menuitem:hover {
-  background-color: @accent;
-  color: @bg;
+    background: @accent;
+    color: @bg;
 }
 
 menu menuitem:disabled {
-  color: @overlay;
+    color: @overlay;
 }
 
 menu separator {
-  background-color: @surface;
-  margin: 4px 0;
+    background-color: @hover;
+    min-height: 1px;
+    margin: 4px 0;
 }
 
 /* Tooltip */
-tooltip {
-  border-radius: 8px;
-  padding: 15px;
-  background-color: @crust;
+tooltip,
+tooltip.background {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 0;
+    background-color: @crust;
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+tooltip decoration {
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+tooltip * {
+    padding: 0;
+    background-color: transparent;
+    color: @fg;
+    text-shadow: none;
 }
 
 tooltip label {
-  padding: 5px;
-  background-color: @crust;
-  color: @fg;
+    padding: 0;
+    background-color: transparent;
+    color: @fg;
+    font-size: 14px;
+    font-weight: 500;
+    text-shadow: none;
 }

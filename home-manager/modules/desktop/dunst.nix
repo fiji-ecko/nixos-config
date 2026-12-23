@@ -2,10 +2,10 @@
 let
   colors = config.theme.colors;
   names = builtins.attrNames colors;
-  placeholders = map (name: "@${name}@") names;
-  values = map (name: builtins.getAttr name colors) names;
+  placeholders = [ "@mono@" ] ++ map (name: "@${name}@") names;
+  values = [ config.theme.fonts.mono ] ++ map (name: builtins.getAttr name colors) names;
   dunstrc = builtins.replaceStrings placeholders values
-    (builtins.readFile ./files/dunst/dunstrc);
+    (builtins.readFile ../files/dunst/dunstrc);
 in
 {
   xdg.configFile."dunst/dunstrc" = {

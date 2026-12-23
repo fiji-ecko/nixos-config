@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   c = config.theme.colors;
 in
@@ -7,8 +7,8 @@ in
     enable = true;
 
     font = {
-      name = "IBM Plex Mono";
-      size = 13;
+      name = config.theme.fonts.mono;
+      size = 16;
     };
 
     settings = {
@@ -44,6 +44,8 @@ in
       background_opacity = "1.0";
       confirm_os_window_close = 0;
       shell_integration = "enabled";
+
+      shell = "${pkgs.fish}/bin/fish";
     };
   };
 }

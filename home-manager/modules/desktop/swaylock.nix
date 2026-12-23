@@ -9,7 +9,7 @@ in
     # Clock: time uses font-size (200), date is 40% of it (80). The patch also
     # keeps status/layout text at 32% (64) and stacks the date below the time.
     package = pkgs.swaylock-effects.overrideAttrs (old: {
-      patches = (old.patches or []) ++ [ ./files/swaylock/clock-text.patch ];
+      patches = (old.patches or []) ++ [ ../files/swaylock/clock-text.patch ];
     });
     settings = {
       screenshots = true;
@@ -26,7 +26,7 @@ in
       "text-ver-color" = hex c.text;
       "text-wrong-color" = hex c.base;
       "font-size" = 200;
-      font = "IBM Plex Mono Bold";
+      font = "${config.theme.fonts.mono} Bold";
 
       clock = true;
       timestr = "%H:%M";

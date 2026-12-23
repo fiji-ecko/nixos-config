@@ -1,23 +1,29 @@
 {
-	imports = [
-		./theme.nix
-		./fonts.nix
-		./waybar.nix
-		./niri.nix
-		./swaylock.nix
-		./swayidle.nix
-		./dunst.nix
-		./battery-notify.nix
-		./kitty.nix
-		./tmux.nix
-		./zsh.nix
-		./starship.nix
-		./rofi.nix
-		./yazi.nix
-		./zed.nix
-		./vscodium.nix
-		./vscodium-extensions.nix
-		./nixvim.nix
-		./helium.nix
-	];
+  imports = [
+    ./core/theme.nix
+    ./core/fonts.nix
+    ./core/wallpaper.nix
+    ./core/scripts.nix
+    ./core/xdg.nix
+
+    ./desktop/niri.nix
+    ./desktop/waybar.nix
+    ./desktop/swaylock.nix
+    ./desktop/swayidle.nix
+    ./desktop/dunst.nix
+    ./desktop/battery-notify.nix
+    ./desktop/rofi.nix
+
+    ./apps/fastfetch.nix
+    ./apps/cava.nix
+    ./apps/bat.nix
+    ./apps/kitty.nix
+    ./apps/tmux.nix
+    ./apps/fish.nix
+    ./apps/starship.nix
+    ./apps/yazi.nix
+    ./apps/zed.nix
+    ./apps/nixvim.nix
+    ./apps/helium.nix
+  ];
 }

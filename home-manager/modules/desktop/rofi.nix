@@ -26,7 +26,7 @@ in
       }
 
       * {
-        font: "IBM Plex Mono 12";
+        font: "${config.theme.fonts.mono} 12";
         selected-normal-background: ${c.accent};
         selected-normal-foreground: ${c.base};
       }

@@ -9,6 +9,7 @@
     ./kernel.nix
     ./network.nix
     ./nix.nix
+    ./opengl.nix
     ./timezone.nix
     ./theme.nix
     ./user.nix

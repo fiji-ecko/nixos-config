@@ -6,7 +6,7 @@ let
       coreutils
       libnotify
     ];
-    text = builtins.readFile ./files/battery/notify.sh;
+    text = builtins.readFile ../files/battery/notify.sh;
   };
 in
 {

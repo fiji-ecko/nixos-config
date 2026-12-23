@@ -1,4 +1,4 @@
-{ pkgs, config, hostname, themeMode, ... }:
+{ pkgs, settings, ... }:
 
 {
   imports =
@@ -7,12 +7,12 @@
       ../../modules
     ];
 
-  networking.hostName = hostname;
+  networking.hostName = settings.hostname;
 
   environment.systemPackages = [ pkgs.home-manager ];
 
   # Marker read by the `theme` helper to know which profile is active.
-  environment.etc."theme-mode".text = themeMode;
+  environment.etc."theme-mode".text = settings.theme.mode;
 
   system.stateVersion = "25.11";
 }

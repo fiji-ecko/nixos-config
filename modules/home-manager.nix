@@ -1,4 +1,4 @@
-{ inputs, user, theme, themeMode, homeStateVersion, ... }: {
+{ inputs, settings, homeStateVersion, ... }: {
   imports = [ inputs.home-manager.nixosModules.default ];
 
   home-manager = {
@@ -7,10 +7,10 @@
     useUserPackages = true;
 
     extraSpecialArgs = {
-      inherit inputs user theme themeMode homeStateVersion;
+      inherit inputs settings homeStateVersion;
     };
 
-    users.${user} = {
+    users.${settings.user} = {
       home.stateVersion = homeStateVersion;
       imports = [ ../home-manager/home.nix ];
     };

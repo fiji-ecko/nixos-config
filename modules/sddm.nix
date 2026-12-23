@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, settings, ... }:
 let
   persona5 = pkgs.stdenvNoCC.mkDerivation {
     pname = "sddm-persona5-theme";
@@ -25,10 +25,14 @@ let
         -e 's|import QtQuick\.VirtualKeyboard 2\.[0-9]*|import QtQuick.VirtualKeyboard|' \
         {} +
 
+      # SDDM 0.21 picks the greeter binary from QtVersion; without this the
+      # theme defaults to Qt 5 and SDDM falls back to its built-in theme.
+      sed -i '/^\[SddmGreeterTheme\]/a QtVersion=6' metadata.desktop
+
       # Match the laptop panel so the theme fills the screen.
       sed -i \
-        -e 's|^ScreenWidth=.*|ScreenWidth=1920|' \
-        -e 's|^ScreenHeight=.*|ScreenHeight=1080|' \
+        -e "s|^ScreenWidth=.*|ScreenWidth=${toString settings.display.width}|" \
+        -e "s|^ScreenHeight=.*|ScreenHeight=${toString settings.display.height}|" \
         theme.conf
 
       mkdir -p $out/share/sddm/themes/persona5

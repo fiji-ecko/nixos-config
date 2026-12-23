@@ -1,10 +1,12 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, osConfig, ... }:
 let
   colors = config.theme.colors;
+  timeZone = osConfig.time.timeZone or "";
   colorDefs = {
     "bg" = colors.mantle;
     "fg" = colors.text;
     "accent" = colors.accent;
+    "hover" = if config.theme.mode == "light" then colors.black else colors.surface;
     "crust" = colors.crust;
     "surface" = colors.surface;
     "overlay" = colors.overlay;
@@ -27,13 +29,16 @@ in
   xdg.configFile = {
     "waybar/config.jsonc" = {
       text = builtins.replaceStrings
-        [ "@today@" ]
-        [ todayFormat ]
-        (builtins.readFile ./files/waybar/config.jsonc);
+        [ "@today@" "@timezone@" ]
+        [ todayFormat timeZone ]
+        (builtins.readFile ../files/waybar/config.jsonc);
       force = true;
     };
     "waybar/style.css" = {
-      source = ./files/waybar/style.css;
+      text = builtins.replaceStrings
+        [ "@mono@" "@symbols@" ]
+        [ config.theme.fonts.mono config.theme.fonts.symbols ]
+        (builtins.readFile ../files/waybar/style.css);
       force = true;
     };
     "waybar/colors.css" = {
@@ -41,7 +46,7 @@ in
       force = true;
     };
     "waybar/scripts/keyboard-layout.sh" = {
-      source = ./files/waybar/scripts/keyboard-layout.sh;
+      source = ../files/waybar/scripts/keyboard-layout.sh;
       executable = true;
       force = true;
     };

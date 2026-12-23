@@ -1,8 +1,8 @@
 input {
     keyboard {
         xkb {
-            layout "us,ru"
-            options "grp:caps_toggle"
+            layout "@layouts@"
+            options "@options@"
         }
         numlock
     }

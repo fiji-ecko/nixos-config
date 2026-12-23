@@ -10,13 +10,13 @@
 		teams-for-linux
 		telegram-desktop
 		gparted
-		steam
 		prismlauncher
 
 		# CLI utils
 		yazi
+		(inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.awww)
 		alsa-utils
-		bat
+		tty-clock
 		bottom  # monitoring
 		eza
 		fd
@@ -24,13 +24,13 @@
 		brightnessctl
 		cliphist  # clipboard list
 		wl-clipboard  # clipboard the paste and the copy
+		wl-mirror
 		ffmpeg
 		ffmpegthumbnailer
 		git-graph
 		git
 		mediainfo
 		playerctl
-		fastfetch
 		ripgrep
 		silicon  # screenshot a code
 		udisks
@@ -56,32 +56,5 @@
 		xwayland-satellite
 	] ++ [
 		inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default
-		(pkgs.writeShellScriptBin "rebuild" ''
-			set -e
-			cd "$HOME/nix"
-			exec sudo nixos-rebuild switch --flake . "$@"
-		'')
-		(pkgs.writeShellScriptBin "theme" ''
-			set -e
-			mode="''${1:-}"
-			cd "$HOME/nix"
-			case "$mode" in
-				dark) exec sudo nixos-rebuild switch --flake .#nixos ;;
-				light) exec sudo nixos-rebuild switch --flake .#nixos-light ;;
-				toggle)
-					if [ "$(cat /etc/theme-mode 2>/dev/null)" = "dark" ]; then
-						exec sudo nixos-rebuild switch --flake .#nixos-light
-					else
-						exec sudo nixos-rebuild switch --flake .#nixos
-					fi
-					;;
-				*) echo "usage: theme [dark|light|toggle]" >&2; exit 1 ;;
-			esac
-		'')
-		(pkgs.writeShellScriptBin "update" ''
-			set -e
-			cd "$HOME/nix"
-			exec nix flake update opencode
-		'')
 	];
 }

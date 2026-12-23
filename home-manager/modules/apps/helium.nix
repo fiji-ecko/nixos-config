@@ -1,6 +1,15 @@
-{ ... }: {
+{ ... }:
+{
   programs.helium = {
     enable = true;
+
+    # Chromium-based browsers use GTK for native UI on Linux. Force GTK so
+    # Helium follows the GTK theme instead of its own defaults.
+    flags = [
+      "--ui-toolkit=gtk"
+      "--gtk-version=3"
+    ];
+
     policies = {
       ExtensionInstallForcelist = [
         "cjpalhdlnbpafiamejdnhcphjbkeiagm" # uBlock Origin
