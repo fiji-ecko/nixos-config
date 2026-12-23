@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  user = "fiji-ecko";
+  user = "yourname";
   hostname = "nixos";
   timezone = "Asia/Irkutsk";
 

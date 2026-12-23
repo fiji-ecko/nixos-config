@@ -4,9 +4,9 @@
   services.syncthing = {
     enable = true;
     openDefaultPorts = true;
-    user = "fiji-ecko";
-    dataDir = "/home/fiji-ecko";
-    configDir = "/home/fiji-ecko/.config/syncthing";
+    user = "yourname";
+    dataDir = "/home/yourname";
+    configDir = "/home/yourname/.config/syncthing";
 
     # Make Nix the source of truth for devices and folders.
     overrideDevices = true;
@@ -32,7 +32,7 @@
         "notes-obsidian" = {
           id = "notes-obsidian";
           label = "";
-          path = "/home/fiji-ecko/Documents/Notes";
+          path = "/home/yourname/Documents/Notes";
           type = "sendreceive";
           devices = [ "pixel-obsidian" "nixos" ];
           filesystemType = "basic";
@@ -56,7 +56,7 @@
         "dot-obsidian" = {
           id = "dot-obsidian";
           label = "";
-          path = "/home/fiji-ecko/Documents/Notes/.obsidian";
+          path = "/home/yourname/Documents/Notes/.obsidian";
           type = "sendonly";
           devices = [ "pixel-obsidian" "nixos" ];
           filesystemType = "basic";

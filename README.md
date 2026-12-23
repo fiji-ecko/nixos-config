@@ -1,4 +1,4 @@
-# fiji-ecko's NixOS configuration
+# yourname's NixOS configuration
 
 [![NixOS](https://img.shields.io/badge/NixOS-25.11-5277C3?logo=nixos&logoColor=white)](https://nixos.org)
 [![Wayland](https://img.shields.io/badge/Wayland-Niri-6A5ACD)](https://github.com/YaLTeR/niri)
@@ -92,7 +92,7 @@ Home Manager is embedded in the NixOS configurations, so there is no separate `h
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/fiji-ecko/nixos-config.git ~/nix
+git clone https://github.com/yourname/nixos-config.git ~/nix
 cd ~/nix
 ```
 
@@ -133,7 +133,7 @@ sudo nixos-install --flake "path:$PWD#nixos" --root /mnt
 After the first switch, set a password for the user if the account is new:
 
 ```bash
-sudo passwd fiji-ecko
+sudo passwd yourname
 ```
 
 ### 4. Switch between dark and light
